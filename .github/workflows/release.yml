@@ -236,6 +236,9 @@ jobs:
           cp patches-list.json "$RUNNER_TEMP/patches-list.json"
 
       - name: Download Morphe CLI
+        env:
+          # For the packages of Morphe when the CLI is built.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # The CLI must use the same patcher as the patches, or it cannot load them
           # (a dev version of the patches can need a dev version of the CLI).
@@ -252,8 +255,17 @@ jobs:
             echo "::warning::No Morphe CLI uses patcher $PATCHER, using the latest release $CLI_TAG"
           fi
           echo "Morphe CLI: $CLI_TAG"
-          gh release download "$CLI_TAG" -R MorpheApp/morphe-cli -p 'morphe-desktop-*-all.jar' -D "$RUNNER_TEMP/cli"
-          mv "$RUNNER_TEMP"/cli/*.jar "$RUNNER_TEMP/morphe-cli.jar"
+          if gh release download "$CLI_TAG" -R MorpheApp/morphe-cli -p 'morphe-desktop-*-all.jar' -D "$RUNNER_TEMP/cli"; then
+            mv "$RUNNER_TEMP"/cli/*.jar "$RUNNER_TEMP/morphe-cli.jar"
+          else
+            # The file of a release can fail to download from GitHub: build the same tag instead.
+            echo "::warning::Could not download Morphe CLI $CLI_TAG, building it"
+            git clone -q --depth 1 --branch "$CLI_TAG" https://github.com/MorpheApp/morphe-cli.git "$RUNNER_TEMP/cli-src"
+            (cd "$RUNNER_TEMP/cli-src" && ./gradlew --no-daemon -q shadowJar)
+            JAR=$(ls "$RUNNER_TEMP"/cli-src/build/libs/*-all.jar | head -1)
+            [ -n "$JAR" ] || { echo "::error::Morphe CLI was not built"; exit 1; }
+            cp "$JAR" "$RUNNER_TEMP/morphe-cli.jar"
+          fi
 
       - name: Download source APK
         run: |
