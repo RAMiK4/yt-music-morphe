@@ -1,109 +1,14 @@
-diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/DownloadsPatch.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/DownloadsPatch.java
-index 7d6e83c1..4f115cf2 100644
---- a/extensions/music/src/main/java/app/morphe/extension/music/patches/DownloadsPatch.java
-+++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/DownloadsPatch.java
-@@ -28,6 +28,7 @@ import app.morphe.extension.music.patches.components.PlaylistPageFilter;
- import app.morphe.extension.music.patches.components.SongMenuFilter;
- import app.morphe.extension.music.patches.downloads.InAppDownloadState;
- import app.morphe.extension.music.patches.spoof.SpoofVideoStreamsPatch;
-+import app.morphe.extension.music.patches.theme.MenuColor;
- import app.morphe.extension.music.settings.Settings;
- import app.morphe.extension.music.shared.VideoInformation;
- import app.morphe.extension.shared.Logger;
-@@ -547,7 +548,7 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
-         try {
-             QuickDownloadMenu.create(activity, videoId,
-                     // The app draws its sheets lighter than its background.
--                    Utils.isDarkModeEnabled() ? QUICK_DOWNLOAD_MENU_DARK_COLOR : null,
-+                    Utils.isDarkModeEnabled() ? MenuColor.getDark(QUICK_DOWNLOAD_MENU_DARK_COLOR) : null,
-                     QUICK_DOWNLOAD_MENU_ANIMATION_DURATION,
-                     SpoofVideoStreamsPatch.getAvailableClients(),
-                     Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get(),
-diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/PlaylistTagsDialogs.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/PlaylistTagsDialogs.java
-index e2378215..094e67d9 100644
---- a/extensions/music/src/main/java/app/morphe/extension/music/patches/PlaylistTagsDialogs.java
-+++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/PlaylistTagsDialogs.java
-@@ -44,6 +44,7 @@ import java.util.Objects;
- import java.util.Set;
- import java.util.function.Consumer;
+diff --git a/extensions/shared/library/src/main/java/app/morphe/extension/shared/theme/ThemeUtils.java b/extensions/shared/library/src/main/java/app/morphe/extension/shared/theme/ThemeUtils.java
+index 8d921f99b..af3b6d98b 100644
+--- a/extensions/shared/library/src/main/java/app/morphe/extension/shared/theme/ThemeUtils.java
++++ b/extensions/shared/library/src/main/java/app/morphe/extension/shared/theme/ThemeUtils.java
+@@ -149,7 +149,8 @@ public class ThemeUtils {
+             return darkColor == Color.BLACK
+                     // Lighten the background a little if using AMOLED dark theme
+                     // as the dialogs are almost invisible.
+-                    ? 0xFF080808 // 3%
++                    // YT Music RLX: #0F0F0F, the color of the menus of the app (Menu color patch).
++                    ? 0xFF0F0F0F
+                     : darkColor;
+         }
  
-+import app.morphe.extension.music.patches.theme.MenuColor;
- import app.morphe.extension.shared.Logger;
- import app.morphe.extension.shared.ResourceUtils;
- import app.morphe.extension.shared.Utils;
-@@ -84,7 +85,7 @@ public final class PlaylistTagsDialogs {
- 
-             // The app draws its sheets lighter than its background.
-             SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(
--                    context, Utils.isDarkModeEnabled() ? SHEET_DARK_COLOR : null);
-+                    context, Utils.isDarkModeEnabled() ? MenuColor.getDark(SHEET_DARK_COLOR) : null);
- 
-             TextView title = createLineText(context, str("morphe_music_playlist_tags_assign_title",
-                     PlaylistTagsStore.getPlaylistTitle(playlistId)), 20);
-diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/VideoEffectMenuPatch.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/VideoEffectMenuPatch.java
-index 116474db..187458d3 100644
---- a/extensions/music/src/main/java/app/morphe/extension/music/patches/VideoEffectMenuPatch.java
-+++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/VideoEffectMenuPatch.java
-@@ -19,6 +19,7 @@ import com.google.protobuf.MessageLite;
- import java.util.ArrayList;
- import java.util.List;
- 
-+import app.morphe.extension.music.patches.theme.MenuColor;
- import app.morphe.extension.music.settings.Settings;
- import app.morphe.extension.shared.Logger;
- import app.morphe.extension.shared.Utils;
-@@ -144,7 +145,7 @@ public final class VideoEffectMenuPatch {
- 
-             VideoEffectDialog.create(
-                     activity,
--                    Utils.isDarkModeEnabled() ? SHEET_DARK_COLOR : null,
-+                    Utils.isDarkModeEnabled() ? MenuColor.getDark(SHEET_DARK_COLOR) : null,
-                     SHEET_ANIMATION_DURATION,
-                     // The app has no way to load the video again.
-                     dialog -> Utils.showToastLong(str("morphe_music_video_effect_next_video"))
-diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/sonos/SonosCastBottomSheet.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/sonos/SonosCastBottomSheet.java
-index d626971e..e4eabd2a 100644
---- a/extensions/music/src/main/java/app/morphe/extension/music/patches/sonos/SonosCastBottomSheet.java
-+++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/sonos/SonosCastBottomSheet.java
-@@ -35,6 +35,7 @@ import androidx.annotation.Nullable;
- 
- import java.util.List;
- 
-+import app.morphe.extension.music.patches.theme.MenuColor;
- import app.morphe.extension.shared.Logger;
- import app.morphe.extension.shared.ResourceUtils;
- import app.morphe.extension.shared.Utils;
-@@ -89,7 +90,8 @@ final class SonosCastBottomSheet {
-         this.castButton = castButton;
-         context = castButton.getContext();
- 
--        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
-+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context,
-+                Utils.isDarkModeEnabled() ? MenuColor.getDark(SHEET_COLOR) : SHEET_COLOR);
-         sheet.setPadding(dp(20), 0, dp(20), dp(24));
-         dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
-         dialog.setOnDismissListener(d -> {
-diff --git a/extensions/music/src/main/java/app/morphe/extension/music/patches/soundproof/ui/SoundProofSheet.java b/extensions/music/src/main/java/app/morphe/extension/music/patches/soundproof/ui/SoundProofSheet.java
-index b49acf4b..7d261fa0 100644
---- a/extensions/music/src/main/java/app/morphe/extension/music/patches/soundproof/ui/SoundProofSheet.java
-+++ b/extensions/music/src/main/java/app/morphe/extension/music/patches/soundproof/ui/SoundProofSheet.java
-@@ -38,7 +38,9 @@ import app.morphe.extension.music.patches.soundproof.domain.ArtistRecord;
- import app.morphe.extension.music.patches.soundproof.domain.ArtistStatus;
- import app.morphe.extension.music.patches.soundproof.domain.VoteMajority;
- import app.morphe.extension.music.patches.soundproof.domain.VoteMajority.VoteSide;
-+import app.morphe.extension.music.patches.theme.MenuColor;
- import app.morphe.extension.shared.Logger;
-+import app.morphe.extension.shared.Utils;
- import app.morphe.extension.shared.ui.SheetBottomDialog;
- 
- /**
-@@ -84,7 +86,8 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
-         content = verticalLayout();
-         skipSwitch = skipSwitch();
- 
--        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
-+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context,
-+                Utils.isDarkModeEnabled() ? MenuColor.getDark(SHEET_COLOR) : SHEET_COLOR);
-         sheet.setPadding(dp(24), 0, dp(24), dp(24));
-         sheet.addView(content, withTopMargin(dp(16)));
-         sheet.addView(skipRow(skipSwitch), withTopMargin(dp(20)));
