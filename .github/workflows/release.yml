@@ -332,6 +332,41 @@ jobs:
           BUILD=${{ github.run_number }}
           TAG="v${YT_VERSION}-rlx${RLX_VER}-p${PATCHES_VER}-b${BUILD}"
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          BT=$(dirname "$APKSIGNER")
+          mb() { awk -v b="$(stat -c%s "$1")" 'BEGIN { printf "%.2f MB", b / 1048576 }'; }
+          cert_of() {
+            local certs
+            certs=$("$APKSIGNER" verify --print-certs "$1")
+            awk -F': ' '/certificate SHA-256 digest/ { print $2; exit }' <<< "$certs"
+          }
+          # The keystore of Morphe Manager is BKS, read with BouncyCastle, which is part of Morphe CLI
+          case "$(head -c4 "$RUNNER_TEMP/morphe.keystore" | od -An -tx1 | tr -d ' \n')" in
+            feedfeed) KS_TYPE=(--ks-type JKS) ;;
+            3082*|3080*) KS_TYPE=(--ks-type PKCS12) ;;
+            *) KS_TYPE=(--ks-type BKS --ks-provider-class org.bouncycastle.jce.provider.BouncyCastleProvider) ;;
+          esac
+          export STORE_PASSWORD="${KEYSTORE_PASSWORD}" ENTRY_PASSWORD="${KEY_PASSWORD:-Morphe}"
+          # Morphe CLI compresses the patched DEX files at its fastest level: the APK is written again at the best
+          # level (scripts/shrink_apk.py, the same files), aligned and signed again with the same key and the
+          # same signature as Morphe CLI signs (v2 alone)
+          shrink_apk() {
+            local apk=$1 before cert manifest libs=()
+            before=$(mb "$apk")
+            cert=$(cert_of "$apk")
+            manifest=$("$AAPT" dump xmltree "$apk" AndroidManifest.xml)
+            # Native libraries compressed only when the app extracts them on install
+            grep -qF 'extractNativeLibs(0x010104ea)=(type 0x12)0x0' <<< "$manifest" || libs=(--compress-libs)
+            python3 -I scripts/shrink_apk.py "$apk" "$RUNNER_TEMP/shrunk.apk" "$SRC_APK" "${libs[@]}"
+            "$BT/zipalign" -f -P 16 4 "$RUNNER_TEMP/shrunk.apk" "$RUNNER_TEMP/aligned.apk"
+            java -cp "$BT/lib/apksigner.jar:$RUNNER_TEMP/morphe-cli.jar" com.android.apksigner.ApkSignerTool sign \
+              --ks "$RUNNER_TEMP/morphe.keystore" "${KS_TYPE[@]}" --ks-pass env:STORE_PASSWORD \
+              --ks-key-alias "${KEY_ALIAS:-Morphe}" --key-pass env:ENTRY_PASSWORD \
+              --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false \
+              --in "$RUNNER_TEMP/aligned.apk" --out "$apk"
+            rm -f "$RUNNER_TEMP/shrunk.apk" "$RUNNER_TEMP/aligned.apk"
+            [ "$(cert_of "$apk")" = "$cert" ] || { echo "::error::$(basename "$apk"): signed again with another key"; exit 1; }
+            echo "::notice::$(basename "$apk"): $(mb "$apk") (Morphe CLI: $before)"
+          }
           mkdir -p "$RUNNER_TEMP/out"
           echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
@@ -436,6 +471,7 @@ jobs:
               -t "$RUNNER_TEMP/tmp-$id" \
               -o "$out" \
               "$SRC_APK"
+            shrink_apk "$out"
 
             # Package check: an unpatched or wrong APK is never published
             local actual_pkg
