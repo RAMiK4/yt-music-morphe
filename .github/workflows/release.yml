@@ -507,11 +507,8 @@ jobs:
                 tag:$tag, apk_url:$apk, release_url:$page, forum_url:$forum,
                 changelog:$changelog, changelogs:$changelogs, sha256:$sha, size:$size}' \
               > "$RUNNER_TEMP/update-$id.json"
-            # Stable channel: only builds on a stable Morphe version (updates/<id>-stable.json)
-            case "$PATCHES_VER" in
-              *-dev*) ;;
-              *) cp "$RUNNER_TEMP/update-$id.json" "$RUNNER_TEMP/update-$id-stable.json" ;;
-            esac
+            # Stable channel (updates/<id>-stable.json): every published build, also on a dev Morphe version
+            cp "$RUNNER_TEMP/update-$id.json" "$RUNNER_TEMP/update-$id-stable.json"
             echo "::endgroup::"
           }
 
@@ -623,7 +620,7 @@ jobs:
           mkdir -p updates
           cp "$RUNNER_TEMP/update-apple.json" updates/apple.json
           cp "$RUNNER_TEMP/update-morphe.json" updates/morphe.json
-          # Stable channel, only for builds on a stable Morphe version
+          # Stable channel: every published build
           for id in apple morphe; do
             if [ -f "$RUNNER_TEMP/update-$id-stable.json" ]; then
               cp "$RUNNER_TEMP/update-$id-stable.json" "updates/$id-stable.json"
