@@ -36,6 +36,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.LongSetting;
+import app.morphe.extension.shared.settings.Setting.ImportExport;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -63,13 +64,13 @@ public final class UpdateCheckerPatch {
 
     /** When the update dialog was last shown automatically, and for which build. */
     private static final LongSetting LAST_PROMPT =
-            new LongSetting("morphe_update_last_prompt", 0L, false, false);
+            new LongSetting("morphe_update_last_prompt", 0L, false, ImportExport.EXCLUDE);
 
     private static final LongSetting PROMPTED_BUILD =
-            new LongSetting("morphe_update_prompted_build", 0L, false, false);
+            new LongSetting("morphe_update_prompted_build", 0L, false, ImportExport.EXCLUDE);
 
     private static final LongSetting SKIPPED_BUILD =
-            new LongSetting("morphe_update_skipped_build", 0L, false, false);
+            new LongSetting("morphe_update_skipped_build", 0L, false, ImportExport.EXCLUDE);
 
     /** The same build is offered again automatically only after this much time. */
     private static final long REMIND_INTERVAL_MS = 12 * 60 * 60 * 1000L;

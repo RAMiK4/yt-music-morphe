@@ -33,7 +33,7 @@
 ✓ Дополнительная клон-версия с Dynamic Island на поддерживаемых устройствах
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
-[right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/Ramik4/rlx-patches]RLX Patches[/URL][/b]
+[right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]
 [i]» extra features & patched by[/i] [b]Ramik ☆[/b][/size][/right]
 [/spoiler]
 [center][b]Скачать ↆ Download[/b][/center]
