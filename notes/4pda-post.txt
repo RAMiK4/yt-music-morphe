@@ -2,7 +2,7 @@
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 9.50.51
-[b]Краткое описание:[/b] YT Music Morphe (v2.7.0-dev.5) RLX v2.7.5, Amoled & Original + BBK Clone
+[b]Краткое описание:[/b] YT Music Morphe (v2.7.0-dev.5) RLX v2.7.5, Amoled & Original (BBK Clone)
 
 [spoiler=✔ Что нового в моде »]
 
@@ -29,8 +29,9 @@
 ✓ RLX Patches: все патчи Morphe для YouTube Music с настройками, значками и рекомендуемыми параметрами RLX
 ✓ Меню быстрой загрузки для песен, с отмеченным MP3
 ✓ Рекомендуемые настройки с первого запуска
-✓ Два варианта со всеми темами приложения: Amoled (чисто чёрная) и Original (современная тёмная)
-✓ Дополнительная клон-версия с Dynamic Island на поддерживаемых устройствах
+✓ Два варианта, в обоих доступны все темы приложения:
+   • Amoled: чисто чёрная тема по умолчанию
+   • Original: клон-версия (BBK Clone), современная тёмная тема по умолчанию и Dynamic Island на поддерживаемых устройствах
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
 [right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]
@@ -39,9 +40,9 @@
 [center][b]Скачать ↆ Download[/b][/center]
 
 ▷ Amoled [b][color="#ff0040"]YT Music Morphe v9.50.51[/color][/b] RLX 2.7.5 Mod ✓
-[attachment="ID:YT_Music_Morphe-v9.50.51_RLX-v2.7.5_Amoled.apk"]
+
 ▷ Original [b][color="#ff0040"]YT Music Morphe v9.50.51[/color][/b] RLX 2.7.5 Mod (Clone) ✓
-[attachment="ID:YT_Music_Morphe-v9.50.51_RLX-v2.7.5_Original_BBK.apk"]
+
 [spoiler=☑ Информация о моде »]
 
 [b]• Android:[/b] 9+ (9–17)
@@ -50,8 +51,9 @@
 [b]• Название:[/b] YT Music RLX [size=1](по умолчанию)[/size], YT Music X, YouTube Music, YT Music, YT Music Morphe, RLX Music
 [b]• Иконка:[/b] RLX Red Music [size=1](по умолчанию)[/size], RLX Green Music, RLX Layered Music, YouTube Music (original)
 [b]• Логотип в шапке:[/b] RLX Red Music [size=1](по умолчанию)[/size], RLX Green Music, YouTube Music (original)
-[b]• Тема (версии):[/b] Amoled (чисто чёрная), Original (современная тёмная) + Material You + Разные
-[b]• Dynamic Island:[/b] Для BBK (all): vivo, iqoo, oppo, oneplus
+[b]• Варианты:[/b] Amoled и Original (клон-версия, BBK Clone)
+[b]• Тема:[/b] Amoled - чисто чёрная, Original - современная тёмная [size=1](по умолчанию)[/size] + Material You + Разные
+[b]• Dynamic Island:[/b] в варианте Original, для BBK (all): vivo, iqoo, oppo, oneplus
 
 [size=1]ⓘ Название приложения, иконку, логотип в шапке и тему оформления можно изменить и настроить как угодно: Настройки > RLX > Приложение > Персонализация RLX ⫶[/size]
 
@@ -59,7 +61,7 @@
 
 [b]⊕ Для работы модов требуется MicroG:[/b]
 [b]✔ [color="#ff0040"]MicroG RE[/color][/b] [size=1](by WSTxda)[/size]
-🔗 [url="https://github.com/MorpheApp/MicroG-RE/releases/download/7.4.0/microg-7.4.0-noicon-arm64-v8a.apk"][color="#808080"]MicroG_RE-7.4.0.apk[/color][/url] (43,8 МБ)
+🔗 [url="https://github.com/MorpheApp/MicroG-RE/releases/download/7.6.2/microg-7.6.2-noicon-arm64-v8a.apk"][color="#808080"]MicroG_RE-7.6.2.apk[/color][/url] (44 МБ)
 [size=1][i](если эта версия MicroG уже установлена, скачивать её заново не нужно)[/i][/size]
 
 1 - Сначала нужно установить MicroG RE [size=1](и обязательно предоставить ему разрешение на работу в фоне)[/size]
