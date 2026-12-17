@@ -4,7 +4,7 @@
 
 # YT Music Morphe
 
-YT Music built with [RLX Patches](https://github.com/Ramik4/rlx-patches): all [Morphe](https://github.com/MorpheApp/morphe-patches) patches and ready-made settings.
+YT Music built with [RLX Patches](https://github.com/RAMiK4/rlx-patches): all [Morphe](https://github.com/MorpheApp/morphe-patches) patches and ready-made settings.
 
 [![Latest release](https://img.shields.io/github/v/release/RAMiK4/yt-music-morphe?label=Download&sort=date&style=for-the-badge)](https://github.com/RAMiK4/yt-music-morphe/releases/latest)
 
@@ -40,7 +40,7 @@ Updates install over the previous version without losing data.
 
 | | |
 |---|---|
-| [RLX Patches](https://github.com/Ramik4/rlx-patches), based on [Morphe](https://github.com/MorpheApp) | Patches |
+| [RLX Patches](https://github.com/RAMiK4/rlx-patches), based on [Morphe](https://github.com/MorpheApp) | Patches |
 | [Ramik](https://github.com/RAMiK4) | Extra features and builds |
 
 This project is not affiliated with Google, YouTube or Morphe.

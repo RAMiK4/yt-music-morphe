@@ -43,7 +43,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PATCHES_REPO: Ramik4/rlx-patches
+  PATCHES_REPO: RAMiK4/rlx-patches
   APP_TITLE: YT Music Morphe
   FILE_PREFIX: YT_Music_Morphe
   APP_PACKAGE: com.google.android.apps.youtube.music
