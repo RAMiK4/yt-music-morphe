@@ -23,6 +23,8 @@ The first dev build after a stable version that was not released here (such as 2
 
 **Actions → Update release notes → Run workflow** (`tag`: empty for the latest release) generates the changelog of a published release again from the current `notes/` and `scripts/changelog.py`, without a new build: the release notes keep their files table, and the in-app changelog (`DL_BASE_URL/music/updates/*.json` and `updates/*.json`) is replaced while it is still the one of that release.
 
+Each published build removes the older releases at its end: the newest 3 published releases stay (the new one and the two before it); older ones are removed with their tags, and so are the tags of releases removed by hand. Drafts such as `source` are never touched.
+
 ## 4PDA post
 
 `notes/4pda-post.txt` is the post for the 4PDA topic, updated for each release (YT Music and patches versions, What's new, links), in the same layout as the post of `youtube-morphe`.
