@@ -632,3 +632,29 @@ jobs:
           git commit -m "Update info for $TAG"
           git pull --rebase -q
           git push
+
+      - name: Remove old releases
+        # The newest published releases stay (this one and the two before it). Older releases are removed with
+        # their tags, and so are the tags of releases removed by hand. Drafts (such as "source") are never touched.
+        if: ${{ inputs.publish }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: 3
+        run: |
+          set -euo pipefail
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            -q '.[] | select(.draft | not) | [.published_at, .tag_name] | @tsv' | sort -r | cut -f2)
+          kept=$(head -n "$KEEP" <<< "$releases")
+          echo "Keeping: $(paste -sd ' ' <<< "$kept")"
+          tail -n +"$((KEEP + 1))" <<< "$releases" | while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes
+            echo "Removed release $tag"
+          done
+          drafts=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" -q '.[] | select(.draft) | .tag_name')
+          gh api "repos/$GITHUB_REPOSITORY/tags?per_page=100" -q '.[].name' | while IFS= read -r tag; do
+            [[ "$tag" == v* ]] || continue
+            if grep -qxF "$tag" <<< "$kept" || grep -qxF "$tag" <<< "$drafts"; then continue; fi
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" > /dev/null
+            echo "Removed tag $tag"
+          done
