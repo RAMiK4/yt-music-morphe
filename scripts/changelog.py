@@ -5,7 +5,7 @@ Builds the YouTube Music part of the Morphe patches changelog for a patches vers
 Stable version: the new features of its own section (it already lists everything since the previous stable).
 Dev version: the new features of all dev versions since the last released one (RELEASED). When the stable
 version before them was not released either (the first dev build after a skipped stable), the new features
-of that stable version follow.
+of that stable version follow, without those its released dev versions already listed.
 
 Fixes are not listed: the notes always end with the "Other improvements" heading alone, neither Morphe's
 fixes nor the mod's are listed under it.
@@ -133,6 +133,22 @@ def select(sections, version, released=()):
     return selected
 
 
+def already_listed(sections, selected, released):
+    """New features of a selected stable version that one of its released dev versions listed: a stable
+    section repeats the features of all its dev versions."""
+    items = set()
+    for stable in (s for s in selected[1:] if "-dev" not in s["version"]):
+        listed = False
+        for section in sections[sections.index(stable) + 1:]:
+            if "-dev" not in section["version"]:
+                break
+            # A released dev version also listed the dev versions before it
+            listed = listed or section["version"] in released
+            if listed:
+                items.update(section["groups"].get(FEATURE_GROUP, []))
+    return items
+
+
 def read_mod_features(path):
     items = []
     for line in open(path, encoding="utf-8"):
@@ -175,7 +191,9 @@ def main():
 
     version = args.version.lstrip("v")
     released = read_released(args.released) if args.released else set()
-    selected = select(parse(args.changelog), version, released)
+    sections = parse(args.changelog)
+    selected = select(sections, version, released)
+    listed = already_listed(sections, selected, released)
     extra_features = read_version_items(args.extra_features, version) if args.extra_features else []
     mod_features = read_mod_features(args.mod_features) if args.mod_features else []
     # Morphe features that do not apply to the mod (such as changes of the Morphe about page, which RLX
@@ -185,7 +203,7 @@ def main():
     groups = []
     features = []
     for item in (item for s in selected for item in s["groups"].get(FEATURE_GROUP, [])):
-        if item not in features:  # A change listed again in a later version
+        if item not in features and item not in listed:  # A change listed again in a later version
             features.append(item)
     features += extra_features
     features = [item for item in features if not any(t in plain(item).lower() for t in skipped)]
