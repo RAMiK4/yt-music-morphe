@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
+import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -16,7 +17,6 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MusicActivityOnCreateFingerprint
-import app.morphe.patches.util.resource.ArrayResource
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 
@@ -38,17 +38,27 @@ private const val ICON_NAME = "morphe_settings_screen_00_updates"
 
 // The update channels. Written into the arrays of the app here: the settings patch does not add the
 // arrays of a list preference.
-private val CHANNEL_ENTRIES = ArrayResource(
-    "morphe_update_channel_entries",
-    listOf("@string/morphe_update_channel_entry_all", "@string/morphe_update_channel_entry_stable"),
-)
-private val CHANNEL_VALUES = ArrayResource("morphe_update_channel_entry_values", listOf("all", "stable"))
+private const val CHANNEL_ENTRIES = "morphe_update_channel_entries"
+private const val CHANNEL_VALUES = "morphe_update_channel_entry_values"
+
+private fun XmlElement.appendArray(arrayName: String, vararg items: String) {
+    appendChild("string-array") {
+        setAttribute("name", arrayName)
+        items.forEach { item ->
+            appendChild("item") { text = item }
+        }
+    }
+}
 
 private val updateCheckerResourcePatch = resourcePatch {
     execute {
         resourceXml("res/values/arrays.xml").use { arrays ->
-            CHANNEL_ENTRIES.serialize(arrays.root)
-            CHANNEL_VALUES.serialize(arrays.root)
+            arrays.root.appendArray(
+                CHANNEL_ENTRIES,
+                "@string/morphe_update_channel_entry_all",
+                "@string/morphe_update_channel_entry_stable",
+            )
+            arrays.root.appendArray(CHANNEL_VALUES, "all", "stable")
         }
         copyResources(
             "updates",
@@ -112,13 +122,11 @@ val updateCheckerPatch = bytecodePatch(
         val preferences = listOfNotNull(
             SwitchPreference("morphe_update_check", summary = true),
             // Every release, or stable builds only.
-            // The constructor with array resources passes its arguments in the wrong order (the class name
-            // of the preference becomes the array name, and the settings screen stays empty): the arrays are
-            // written by the resource patch and named here.
+            // The arrays are written by the resource patch and named here.
             if (stableUpdateUrl.isNullOrBlank()) null else ListPreference(
                 key = "morphe_update_channel",
-                entriesKey = CHANNEL_ENTRIES.name,
-                entryValuesKey = CHANNEL_VALUES.name,
+                entriesKey = CHANNEL_ENTRIES,
+                entryValuesKey = CHANNEL_VALUES,
             ),
             NonInteractivePreference(
                 key = "morphe_update_check_now",
