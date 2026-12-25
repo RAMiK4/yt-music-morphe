@@ -28,7 +28,11 @@
 - No fix lists and no counts of fixes. Release title: "YT Music Morphe v<app> · RLX Patches <RLX>"; on the device the
   app names are YouTube RLX / YT Music RLX ("Morphe" there only in the APK file names).
 - No package names and no theme color codes in the notes, the files table (file and themes only) or the
-  README variants. Variants in the notes: "Amoled (…)" and "Original (BBK Clone, …)".
+  README.
+- One version of the app per release (owner's rule): package name of Morphe, no clone, the original RLX theme colors
+  (no Amoled variant), file `YT_Music_Morphe-v<app>_RLX-v<RLX>_Mod.apk` (test builds: `...-b<build>_Mod.apk`).
+- Default settings are the ones of RLX (`rlx/defaults.json` of RLX Patches). Before a build on a newer Morphe version,
+  list the settings Morphe added since the last release and let the owner choose their defaults from options.
 - To fix the notes of a published release: Actions → Update release notes (`release-notes.yml`).
 - Translations: before every release, write `changelog/tr.md` and `changelog/ru.md` for its Morphe version (first
   line `<!-- <version> -->`, the same text as the English notes of the app, translated). The app shows them in its
@@ -40,7 +44,6 @@
   Actions → Release YT Music Morphe (`release.yml`, `workflow_dispatch`), `publish` unchecked,
   `morphe=RAMiK4/morphe-patches@<branch>` (same input as in YT Morphe), `official_only` checked first (no `addons/morphe`, no `extras/`).
   With Morphe Patches the addons (RLX files) are always skipped; `extras/` only with `official_only` unchecked.
-- Variants of test builds (owner's rule, also in YT Morphe): RLX Patches builds are for the owner's Original BBK
-  variant, Morphe Patches features and fixes (input `morphe`) for the Amoled variant. The artifact `test-build` holds
-  only that variant, signed with the owner's key: `..._RLX-v<RLX>-b<build>_Original_BBK.apk` or
-  `..._Morphe-v<Morphe version>-b<build>_Amoled.apk`.
+- Test builds (also in YT Morphe): the artifact `test-build` holds one APK, signed with the owner's key:
+  `..._RLX-v<RLX>-b<build>_Mod.apk` for RLX Patches or `..._Morphe-v<Morphe version>-b<build>.apk` for Morphe Patches
+  (input `morphe`).

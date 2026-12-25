@@ -69,7 +69,7 @@ def clean(text):
 def strip_app(item):
     """'**YouTube Music - Scope:** text' -> '**Scope:** text', '**YouTube Music:** text' -> 'text'."""
     # Shared scopes such as "YouTube / YouTube Music - Scope" are shortened the same way
-    apps = r"(?:YouTube\s*[/&]\s*)?YouTube Music(?:\s*[/&]\s*[^*:-]+?)?"
+    apps = r"(?:YouTube\s*[/&]\s*)?(?:YouTube|YT) Music(?:\s*[/&]\s*[^*:-]+?)?"
     item = re.sub(rf"^\*\*{apps}:\*\*\s*", "", item)
     return re.sub(rf"^\*\*{apps} - ", "**", item)
 
@@ -81,7 +81,7 @@ def relevant(item):
     scope = m.group(1).lower()
     # "YouTube / YouTube Music - Scope": the apps before " - "; YouTube Music among them keeps the change
     apps = [app.strip() for app in re.split(r"[/&]", scope.split(" - ")[0])]
-    if "youtube music" in apps:
+    if "youtube music" in apps or "yt music" in apps:
         return True
     return not any(app in OTHER_APPS for app in apps)
 
