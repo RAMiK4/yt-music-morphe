@@ -33,6 +33,16 @@ on:
         required: false
         default: false
         type: boolean
+      test_amoled:
+        description: "Test only: build the Amoled variant of RLX Patches instead of the clone"
+        required: false
+        default: false
+        type: boolean
+      extra_patches:
+        description: "Test only: patches that are off by default, separated by commas, such as Dynamic Island above the status bar"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -283,6 +293,8 @@ jobs:
           echo "YT_VERSION=$VER" >> "$GITHUB_ENV"
 
       - name: Prepare base options
+        env:
+          EXTRA_PATCHES: ${{ !inputs.publish && inputs.extra_patches || '' }}
         run: |
           CLI="$RUNNER_TEMP/morphe-cli.jar"
           java -jar "$CLI" options-create -p "$RUNNER_TEMP/patches.mpp" \
@@ -293,6 +305,14 @@ jobs:
           jq --arg pkg "$APP_PACKAGE" '[.patches[] | select(.default and ((.compatiblePackages == null)
                  or (.compatiblePackages | any(.packageName == $pkg)))) | .name] | unique' \
             "$RUNNER_TEMP/patches-list.json" > "$RUNNER_TEMP/app-patches.json"
+          # Test builds can have more patches, by name
+          echo "$EXTRA_PATCHES" | tr ',' '\n' | sed 's/^ *//; s/ *$//' | sed '/^$/d' | while IFS= read -r p; do
+            jq -e --arg p "$p" --arg pkg "$APP_PACKAGE" 'any(.patches[]; .name == $p and ((.compatiblePackages == null)
+                or (.compatiblePackages | any(.packageName == $pkg))))' "$RUNNER_TEMP/patches-list.json" >/dev/null \
+              || { echo "::error::Patch not found: $p"; exit 1; }
+            jq --arg p "$p" '. + [$p] | unique' "$RUNNER_TEMP/app-patches.json" > "$RUNNER_TEMP/with-extra.json"
+            mv "$RUNNER_TEMP/with-extra.json" "$RUNNER_TEMP/app-patches.json"
+          done
           echo "YouTube Music patches: $(jq length "$RUNNER_TEMP/app-patches.json")"
           [ "$EXTRAS" = "true" ] || exit 0
           for p in "Update checker" "Menu color" "Hide experimental app notice"; do
@@ -513,8 +533,9 @@ jobs:
           }
 
           # Test builds (not published) have one variant: Original_BBK for RLX Patches, Amoled for the features and
-          # fixes of Morphe Patches (patches source)
+          # fixes of Morphe Patches (patches source), or for RLX Patches if test_amoled is checked
           ALL=${{ inputs.publish }} SOURCE="${{ inputs.morphe }}"
+          [ "${{ inputs.test_amoled }}" != "true" ] || SOURCE="${SOURCE:-amoled}"
           # Original_BBK: clone com.apple.android.music, the RLX color (dark #0F0F0F) and settings
           if [ "$ALL" = "true" ] || [ -z "$SOURCE" ]; then
           build_variant apple  "Original_BBK" com.apple.android.music              true  rlx
