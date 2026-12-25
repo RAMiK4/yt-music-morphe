@@ -2,7 +2,7 @@
 
 [b]Тип:[/b] Модификация
 [b]Версия:[/b] 9.51.51
-[b]Краткое описание:[/b] YT Music Morphe (v2.8.0-dev.2) RLX v2.8.2, Amoled & Original (BBK Clone)
+[b]Краткое описание:[/b] YT Music Morphe (v2.8.0-dev.2) RLX v2.8.2
 
 [spoiler=✔ Что нового в моде »]
 
@@ -25,9 +25,7 @@
 ✓ RLX Patches: все патчи Morphe для YouTube Music с настройками, значками и рекомендуемыми параметрами RLX
 ✓ Меню быстрой загрузки для песен, с отмеченным MP3
 ✓ Рекомендуемые настройки с первого запуска
-✓ Два варианта, в обоих доступны все темы приложения:
-   • Amoled: чисто чёрная тема по умолчанию
-   • Original: клон-версия (BBK Clone), современная тёмная тема по умолчанию и Dynamic Island на поддерживаемых устройствах
+✓ Все темы приложения, по умолчанию современная тёмная
 ✓ Проверка обновлений в приложении, со стабильным и тестовым каналами
 
 [right][size=1][i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]
@@ -35,9 +33,7 @@
 [/spoiler]
 [center][b]Скачать ↆ Download[/b][/center]
 
-▷ Amoled [b][color="#ff0040"]YT Music Morphe v9.51.51[/color][/b] RLX 2.8.2 Mod ✓
-
-▷ Original [b][color="#ff0040"]YT Music Morphe v9.51.51[/color][/b] RLX 2.8.2 Mod (Clone) ✓
+▷ [b][color="#ff0040"]YT Music Morphe v9.51.51[/color][/b] RLX 2.8.2 Mod ✓
 
 [spoiler=☑ Информация о моде »]
 
@@ -47,9 +43,7 @@
 [b]• Название:[/b] YT Music RLX [size=1](по умолчанию)[/size], YT Music X, YouTube Music, YT Music, YT Music Morphe, RLX Music
 [b]• Иконка:[/b] RLX Red Music [size=1](по умолчанию)[/size], RLX Green Music, RLX Layered Music, YouTube Music (original)
 [b]• Логотип в шапке:[/b] RLX Red Music [size=1](по умолчанию)[/size], RLX Green Music, YouTube Music (original)
-[b]• Варианты:[/b] Amoled и Original (клон-версия, BBK Clone)
-[b]• Тема:[/b] Amoled - чисто чёрная, Original - современная тёмная [size=1](по умолчанию)[/size] + Material You + Разные
-[b]• Dynamic Island:[/b] в варианте Original, для BBK (all): vivo, iqoo, oppo, oneplus
+[b]• Тема:[/b] современная тёмная [size=1](по умолчанию)[/size] + Material You + Разные
 
 [size=1]ⓘ Название приложения, иконку, логотип в шапке и тему оформления можно изменить и настроить как угодно: Настройки > RLX > Приложение > Персонализация RLX ⫶[/size]
 

@@ -22,7 +22,7 @@
 • RLX Patches: YouTube Music için tüm Morphe yamaları, RLX ayarları, simgeleri ve önerilen varsayılanlarıyla
 • Şarkılar için hızlı indirme menüsü, MP3 seçili olarak
 • İlk açılıştan itibaren önerilen ayarlar
-• Tüm uygulama içi temalarla iki sürüm: Amoled (Saf Siyah) ve Original (BBK Klon, Modern Koyu)
+• Tüm uygulama içi temalar, varsayılan: Modern Koyu
 • Kararlı ve geliştirme kanallarıyla uygulama içi güncelleme denetimi
 
 🔧 Diğer iyileştirmeler

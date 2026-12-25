@@ -139,7 +139,7 @@ jobs:
             done
           }
           # The stable files exist only after the first build on a stable Morphe version
-          for id in apple morphe apple-stable morphe-stable; do
+          for id in morphe morphe-stable; do
             if [ -n "$DL_BASE_URL" ] && [ -n "$R2_ACCOUNT_ID" ]; then
               s3() { aws s3 --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" "$@"; }
               f="$RUNNER_TEMP/$id.json"
