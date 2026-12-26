@@ -2,6 +2,12 @@
      Only for releases that skip versions (such as the first dev build after a stable one), or for a new feature of the mod
      in that version (such as a new feature of RLX Patches); most versions have no section. -->
 
+## 2.9.0-dev.1
+
+* **GmsCore support:** Use Morphe MicroG 8.0 with package name `app.morphe.android.gms`
+* **Discord Rich Presence:** Show animated discord presence status images
+* **SponsorBlock:** Tap the skip notification to undo the skip
+
 ## 2.8.0
 
 * One version of the app: it replaces both earlier variants, the clone gets no new builds
