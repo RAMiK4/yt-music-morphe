@@ -6,10 +6,11 @@
 • Uygulamanın tek sürümü: önceki iki sürümün yerine geçer, klon artık güncellenmez
 
 🌟 Mod özellikleri
-• RLX Patches: YouTube Music için tüm Morphe yamaları, RLX ayarları, simgeleri ve önerilen varsayılanlarıyla
-• Şarkılar için hızlı indirme menüsü, MP3 seçili olarak
-• İlk açılıştan itibaren önerilen ayarlar
-• Tüm uygulama içi temalar, varsayılan: Modern Koyu
-• Kararlı ve geliştirme kanallarıyla uygulama içi güncelleme denetimi
+• Tüm ana Morphe yamaları, ilk açılıştan itibaren RLX görünümü ve hazır ayarlarıyla
+• Cam tasarım: menüler, mini oynatıcı ve gezinme çubuğu
+• Reklamsız, arka planda oynatma, Ses / Video geçişi
+• Kalite ve MP3 seçimiyle hızlı şarkı indirme (YTindir ile)
+• İsteğe bağlı: eşzamanlı şarkı sözleri, şarkılar arası geçiş, hareketli kapaklar, SponsorBlock
+• Uygulama içi güncelleme denetimi
 
 🔧 Diğer iyileştirmeler

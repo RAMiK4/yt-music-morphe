@@ -32,7 +32,7 @@ Each published build removes the older releases at its end: the newest 3 publish
 
 - An empty line after each `[spoiler=...]` title
 - No empty line between two spoilers: the next one starts on the line of `[/spoiler]` (`[/spoiler][spoiler=★ Особенности мода »]`, `[/spoiler][spoiler=⊕ Помощь »]`)
-- Download: one line for the app, followed by one empty line for its file (the attachment is added on 4PDA, after the upload), no other empty lines; the *Mod information* spoiler starts on the next line
+- Download: one line for the app, followed by one empty line for its file (the attachment is added on 4PDA, after the upload), then the note on the themes (and where to change them) and one empty line; the *Mod information* spoiler starts on the next line
 - Credits: `[i]» powered by[/i] [b]Morphe[/b] & [b][URL=https://github.com/RAMiK4/rlx-patches]RLX Patches[/URL][/b]`
 - *Логотип в шапке* (header logo), with the header logos of the app only
 - No long dash (—) in the post, in the notes and translations, or anywhere on GitHub: a hyphen (-) or a colon
