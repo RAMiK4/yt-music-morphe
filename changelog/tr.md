@@ -1,5 +1,10 @@
-<!-- 2.9.0-dev.6 -->
+<!-- 2.9.0-dev.7 -->
 ✨ Yeni özellikler
+• Ses odağını yoksay yaması eklendi
+• Ayarlar: Daha fazla anahtar listelerde birleştirildi
+• Cam ekranı ve YT Music için sıvı cam eklendi
+• Yorumları çevir: Çeviri sağlayıcısı ve hariç tutulan diller eklendi
+• Ses ayarları eklendi, Akıllı indirmeler İndirmeler bölümüne taşındı
 • Düzen bileşenlerini gizle: "Oynatıcı oklarını gizle" ayarı eklendi
 • Üçüncü taraf şarkı sözleri: Cihaza özel gecikme ve gelişmiş parametreler JSON'u eklendi
 • "Akıllı indirmeler" için bulut yedekleme ve eşitleme eklendi
