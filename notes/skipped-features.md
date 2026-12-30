@@ -4,6 +4,7 @@
      Morphe MicroG stream spoofing works in YouTube only (its local tokens do not work in YouTube Music). -->
 * List contributors for all time
 * Redesign of the About dialog
+* Settings - Credits: Blur the header and float the buttons
 * Add SoundFxEngine, Beat Blast
 * Manual Song Replacement
 * Add "Morphe MicroG stream spoofing"

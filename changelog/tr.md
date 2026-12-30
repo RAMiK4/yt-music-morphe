@@ -1,15 +1,16 @@
-<!-- 2.9.0-dev.1 -->
+<!-- 2.9.0-dev.6 -->
 ✨ Yeni özellikler
-• Ayarlar: İlgili anahtarlar listelerde birleştirildi
-• Yorumları çevir yaması eklendi
-• Mini oynatıcı: Mini oynatıcı üstteyken ilerleme çubuğunu gösterme seçeneği eklendi
-• Gezinme çubuğu: Geri tuşunun uygulamayı kapatmadan önce Ana sayfayı açması ayarı eklendi
-• Gezinme çubuğu: Abonelikler düğmesi eklendi
-• Spektrogram: Canlı spektrogram sayfası eklendi
-• Yükleme tarihini göster yaması eklendi
-• MicroG desteği: app.morphe.android.gms paket adlı Morphe MicroG 8.0 kullanılır
-• SponsorBlock: Atlama bildirimine dokununca atlama geri alınır
-• Discord Rich Presence: Animasyonlu durum görselleri gösterilir
+• Düzen bileşenlerini gizle: "Oynatıcı oklarını gizle" ayarı eklendi
+• Üçüncü taraf şarkı sözleri: Cihaza özel gecikme ve gelişmiş parametreler JSON'u eklendi
+• "Akıllı indirmeler" için bulut yedekleme ve eşitleme eklendi
+• Akıllı indirmeler panosu ve Askmusic yapay zekâ entegrasyonu eklendi
+• Discord Rich Presence: Cihazdaki dosyaların kapağı ve albümü gösterilir
+• Jam oturumlarında şarkı ve koleksiyon çalma paylaşılabilir
+• Özel iletişim kutuları yerine ayar ekranları ve ortak denetimler kullanılır
+• Şarkılar arası geçiş: MicroG akış sahteciliği ve SABR desteklenir
+• Spektrogram: Düğme konumu ayarı eklendi
+• Üçüncü taraf şarkı sözleri: Arka vokallerde parantezleri koruma seçeneği, kaydırma animasyonu önizlemesi, özel yazı tipini anında yenileme ve şarkı sözü arayüzü iyileştirmeleri eklendi
+• Şarkı sözü ayarları ve oynatma hızı paneli yeniden tasarlandı
 
 🌟 Mod özellikleri
 • Tüm ana Morphe yamaları, ilk açılıştan itibaren RLX görünümü ve hazır ayarlarıyla
