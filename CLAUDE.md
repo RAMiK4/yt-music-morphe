@@ -29,8 +29,11 @@
   app names are YouTube RLX / YT Music RLX ("Morphe" there only in the APK file names).
 - No package names and no theme color codes in the notes, the files table (file and themes only) or the
   README.
-- One version of the app per release (owner's rule): package name of Morphe, no clone, the original RLX theme colors
+- One version of the app per release (owner's rule): package name of Morphe, no public clone, the original RLX theme colors
   (no Amoled variant), file `YT_Music_Morphe-v<app>_RLX-v<RLX>_Mod.apk` (test builds: `...-b<build>_Mod.apk`).
+- BBK clone (owner's rule): the owner's main version is the clone `com.salt.music`, for the owner only. A published build has it in
+  the Artifacts of the run (`bbk-clone`): never in the release, the notes, the 4PDA post or the update info. Test builds of
+  RLX Patches are the clone, test builds of Morphe Patches have the package name of Morphe.
 - Default settings are the ones of RLX (`rlx/defaults.json` of RLX Patches). Before a build on a newer Morphe version,
   list the settings Morphe added since the last release and let the owner choose their defaults from options.
 - To fix the notes of a published release: Actions → Update release notes (`release-notes.yml`).
